@@ -67,3 +67,23 @@ dialog::backdrop{background:#13132699}
 }
 @media(max-width:480px){.team h3{font-size:19px}.team{gap:24px 12px}.team img{margin:0 0 6px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+html{background:#faf9f5;color-scheme:light}
+body{background:transparent}
+article .enroll{margin-top:14px;background:var(--ink);color:white;padding:10px 20px;border-radius:32px}
+dialog{max-width:min(550px,94%);max-height:90dvh}
+dialog li{margin-bottom:10px}
+dialog h2{margin-bottom:10px;overflow-wrap:anywhere}
+#signup{display:grid;grid-template-columns:2fr 3fr;gap:6%;padding:clamp(20px,4vw,60px);background:#dfdbff;border-radius:30px}
+#signup h2{margin:22px 0}
+#request{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-content:start}
+#request label{display:grid;gap:6px;min-width:0;font-size:15px;font-weight:600}
+#request>:not(:nth-child(3),:nth-child(4)){grid-column:1/-1}
+#request input,#request select{font:16px Arial;color:var(--ink);width:100%;min-width:0;padding:15px;border:1px solid transparent;background:white;border-radius:13px}
+#request :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#request .agree{display:flex;align-items:center;font-weight:400;gap:10px}
+#request input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--blue)}
+#request button{justify-self:start}
+#request output{font-weight:bold}
+#request output:empty{display:none}
+@media(max-width:900px){#signup{grid-template-columns:1fr;gap:26px}}
+@media(max-width:560px){#request{grid-template-columns:minmax(0,1fr)}#request button{padding:14px 18px;font-size:16px}}

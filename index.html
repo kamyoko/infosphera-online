@@ -12,7 +12,7 @@
 <header>
   <a class="brand" href="#top"><span>✳</span> Инфосфера</a>
   <nav><a href="#courses">Курсы</a><a href="#team">Преподаватели</a><a href="#faq">Вопросы</a></nav>
-  <a class="button dark" href="#contact">Связаться ↗</a>
+  <a class="button dark" href="#signup">Записаться ↗</a>
 </header>
 <main>
   <section class="hero">
@@ -35,19 +35,19 @@
         <span aria-hidden="true">&lt;/&gt;</span>
         <h3>Программирование</h3>
         <p>Писать код на Small Basic и разбираться, почему программа работает именно так.</p>
-        <button data-teacher="Елена Любутова">Подробнее ↗</button>
+        <button data-teacher="Елена Любутова">Программа ↗</button><button class="enroll">Записаться ↓</button>
       </article>
       <article>
         <span aria-hidden="true">⚙</span>
         <h3>Робототехника</h3>
         <p>Собирать модели и задавать команды, по которым робот будет двигаться.</p>
-        <button data-teacher="Елена Гинзбург и Дмитрий Иванов">Подробнее ↗</button>
+        <button data-teacher="Елена Гинзбург и Дмитрий Иванов">Программа ↗</button><button class="enroll">Записаться ↓</button>
       </article>
       <article>
         <span aria-hidden="true">✿</span>
         <h3>Графика и анимация</h3>
         <p>Создавать иллюстрации и превращать отдельные кадры в движение.</p>
-        <button data-teacher="Павел Смирнов">Подробнее ↗</button>
+        <button data-teacher="Павел Смирнов">Программа ↗</button><button class="enroll">Записаться ↓</button>
       </article>
     </div>
   </section>
@@ -66,17 +66,42 @@
     <details><summary>Что понадобится для занятий онлайн?</summary><p>Компьютер с интернетом, микрофон и наушники или колонки. Перед записью на робототехнику уточните у школы, какой набор понадобится дома.</p></details>
     <details><summary>Как узнать расписание и стоимость?</summary><p>Позвоните в школу, назовите возраст ребёнка и интересующий курс. Уточните, когда набирают ближайшую группу и сколько стоят занятия.</p></details>
   </section>
+  <section id="signup">
+    <div><div class="label">Онлайн · 6–15 лет</div>
+      <h2>Запись на курс</h2>
+      <p>Выберите направление и оставьте номер взрослого для связи. Возраст ребёнка поможет подобрать группу.</p>
+      <small>Учебная версия. Используйте тестовые данные. Заявки сохраняются на этом компьютере и не передаются школе.</small>
+    </div>
+    <form id="request" method="post" action="/api/requests">
+      <label>Курс<select name="course" required>
+        <option value="">Выберите направление</option>
+        <option value="code">Программирование</option>
+        <option value="robot">Робототехника</option>
+        <option value="art">Графика и анимация</option>
+      </select></label>
+      <label>Имя родителя<input name="parent" autocomplete="given-name" required minlength="2" maxlength="80" placeholder="Например, Анна"></label>
+      <label>Телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="22" placeholder="+7 (___) ___-__-__"></label>
+      <label>Возраст ребёнка<input type="number" name="age" min="6" max="15" required placeholder="От 6 до 15 лет"></label>
+      <label class="agree"><input type="checkbox" name="consent" required>Согласен на обработку данных для записи на курс</label>
+      <button class="button">Отправить заявку ↗</button>
+      <output role="status"></output>
+    </form>
+  </section>
 </main>
-<footer id="contact"><h2>Запись на занятия</h2>
+<footer id="contact"><h2>Контакты школы</h2>
   <a href="tel:+78362347387">+7 (8362) 347-387</a>
   <a href="tel:+78362347047">+7 (8362) 347-047</a>
   <a href="#top">Наверх ↑</a>
 </footer>
 <dialog aria-labelledby="course">
   <form method="dialog"><button aria-label="Закрыть">×</button></form>
-  <h2 id="course"></h2><p></p>
-  <p>Позвоните в школу, чтобы подобрать группу по возрасту и опыту ребёнка.</p>
-  <a class="button" href="tel:+78362347387">+7 (8362) 347-387 ↗</a>
+  <h2 id="course"></h2>
+  <p id="mentor"></p>
+  <h3>Пример программы</h3>
+  <ol></ol>
+  <p id="project"></p>
+  <a class="button" href="#signup">Записаться на курс ↓</a>
 </dialog>
 </body>
 </html>
+
