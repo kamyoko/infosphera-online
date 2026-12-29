@@ -1,0 +1,14 @@
+node_modules/
+.env*
+!.env.example
+.infosphera/
+admin-key.txt
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+coverage/
+.lighthouseci/
+Thumbs.db
+.DS_Store

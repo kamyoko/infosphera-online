@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 const key=randomUUID();
-const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'15174',TEST_DB:'1',TEST_KEY:key},stdio:['ignore','pipe','inherit']});
+const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'15174',SITE_URL:'https://school.example',TEST_DB:'1',TEST_KEY:key},stdio:['ignore','pipe','inherit']});
 try {
   await once(server.stdout,'data');
   async function check(path,status,data,auth=true){
@@ -15,6 +15,23 @@ try {
   }
   for(const path of ['','admin','js/dismiss.js','js/studio.js','js/admin.js','css/admin.css','js/school.js','css/school.css']) await check(path,200);
   for(const path of ['admin-key.txt','requests.sqlite','server.mjs']) await check(path,404);
+  const get=(file,headers={})=>fetch('http://127.0.0.1:15174/'+file,{headers});
+  const page=await get('',{'accept-encoding':'gzip'});
+  assert.equal(page.headers.get('content-encoding'),'gzip');
+  const html=await page.text();
+  assert.ok(html.includes('rel="canonical" href="https://school.example/"'));
+  assert.ok(!html.includes('{{ROOT}}'));
+  assert.equal(JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0]).url,'https://school.example/');
+  for (const [,file] of html.matchAll(/src="([^"]+)"/g)) await check(file,200);
+  for (const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="'+id+'"'));
+  await check('favicon.svg',200);
+  await check('images/main_banner3.webp',200);
+  assert.ok((await (await get('robots.txt')).text()).includes('https://school.example/sitemap.xml'));
+  assert.ok((await (await get('sitemap.xml')).text()).includes('<loc>https://school.example/</loc>'));
+  const asset=await get('css/school.css');
+  assert.equal((await get('css/school.css',{'If-None-Match':asset.headers.get('etag')})).status,304);
+  assert.equal((await get('admin')).headers.get('cache-control'),'no-store');
+  assert.equal((await get('api/admin')).headers.get('cache-control'),'no-store');
   const a='api/admin',p='api/requests';
   const form={parent:'Тест',age:9,course:'code',phone:'+70000000000',consent:true};
   for(const age of [5,16]) await check(p,422,{...form,age});

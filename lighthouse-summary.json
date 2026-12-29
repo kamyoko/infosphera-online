@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "before",
+    "version": "13.9.1",
+    "device": "mobile",
+    "url": "http://127.0.0.1:5174/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 100
+    },
+    "metrics": {
+      "total-byte-weight": 261966,
+      "largest-contentful-paint": 1876.1643999999997,
+      "first-contentful-paint": 751.1643999999999,
+      "cumulative-layout-shift": 0
+    }
+  },
+  {
+    "stage": "after",
+    "version": "13.9.1",
+    "device": "mobile",
+    "url": "http://127.0.0.1:5174/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "total-byte-weight": 101046,
+      "largest-contentful-paint": 1279.1592,
+      "first-contentful-paint": 754.1592,
+      "cumulative-layout-shift": 0
+    }
+  }
+]

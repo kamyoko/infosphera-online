@@ -4,7 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Инфосфера Онлайн — компьютерная школа для детей в Йошкар-Оле</title>
-  <meta name="description" content="Онлайн-курсы для детей 6–15 лет в школе «Инфосфера». Выберите направление, познакомьтесь с преподавателями и узнайте, как записаться.">
+  <meta name="description" content="Программирование, робототехника и анимация для детей 6–15 лет в «Инфосфере». Попробуйте задания онлайн и выберите курс для ребёнка.">
+  <link rel="canonical" href="{{ROOT}}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="{{ROOT}}">
+  <meta property="og:title" content="Инфосфера Онлайн — компьютерная школа для детей">
+  <meta property="og:description" content="Онлайн-курсы для детей 6–15 лет в Йошкар-Оле. Попробуйте задания по программированию, робототехнике и анимации.">
+  <meta property="og:image" content="{{ROOT}}images/main_banner.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Инфосфера",
+    "url": "{{ROOT}}",
+    "areaServed": "Йошкар-Ола",
+    "description": "Онлайн-занятия для детей 6–15 лет по программированию, робототехнике и компьютерной графике."
+  }
+  </script>
   <link rel="stylesheet" href="css/school.css">
   <script defer src="js/school.js"></script><script defer src="js/studio.js"></script>
 <script defer src="js/dismiss.js"></script>
@@ -24,13 +42,13 @@
       <a class="button" href="#courses">Выбрать курс <b>↓</b></a>
     </div>
     <div class="photo">
-      <img src="images/main_banner.jpg" alt="Двое учеников с роботом и ноутбуком" width="640" height="426">
+      <img fetchpriority="high" src="images/main_banner.webp" alt="Двое учеников с роботом и ноутбуком" width="640" height="426">
       <svg viewBox="0 0 13 10" aria-hidden="true"><path fill="#cbfb58" d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v3h-2V6h-1v2H3V6H2v2H0V5h1V4h1zM3 8v1H1v1h3V8zm7 0v1h2v1H9V8z"/><path d="M3 4h2v1H3zm5 0h2v1H8z"/></svg>
       <div class="controls"><button aria-label="Предыдущее фото">←</button><output>1 / 3</output><button aria-label="Следующее фото">→</button></div>
     </div>
   </section>
   <section id="courses">
-    <h2>Чему хочется научиться?</h2>
+    <h2>Онлайн-курсы для детей</h2>
     <div class="grid">
       <article>
         <span aria-hidden="true">&lt;/&gt;</span>
@@ -53,7 +71,7 @@
     </div>
   </section>
   <section id="about">
-    <img loading="lazy" src="images/main_banner2.jpg" width="640" height="426" alt="Ребята работают за ноутбуками в классе Инфосферы">
+    <img loading="lazy" src="images/main_banner2.webp" width="640" height="426" alt="Ребята работают за ноутбуками в классе Инфосферы">
     <div><h2>О школе</h2>
       <p>«Инфосфера» — компьютерная школа в Йошкар-Оле. На онлайн-занятиях дети от 6 до 15 лет учатся писать программы, управлять роботами и рисовать на компьютере.</p>
       <p>У одной и той же задачи бывают разные решения. Например, чтобы робот остановился перед стеной, можно задать время движения или научить его измерять расстояние. А что сработает, если стену передвинуть?</p>
@@ -62,7 +80,7 @@
   </section>
   <section id="works">
     <h2>Работы учеников</h2>
-    <figure><img loading="lazy" src="images/main_banner.jpg" width="640" height="426" alt="Колёсная модель с мотором у ноутбука">
+    <figure><img loading="lazy" src="images/main_banner.webp" width="640" height="426" alt="Колёсная модель с мотором у ноутбука">
       <figcaption><h3>Робот на колёсах</h3>На фото с занятия ребята работают с моделью и ноутбуком. Мотор приводит колёса в движение, а программа задаёт скорость и направление.</figcaption>
     </figure>
     <div class="studio">
@@ -100,10 +118,10 @@
   <section id="team">
     <h2>Кто ведёт занятия</h2>
     <div class="team">
-      <div><img loading="lazy" src="teachers/ginzburg-min.jpg" alt=""><h3>Елена Гинзбург</h3>Олимпиадная робототехника</div>
-      <div><img loading="lazy" src="teachers/lubutova-min.jpg" alt=""><h3>Елена Любутова</h3>Основы программирования</div>
-      <div><img loading="lazy" src="teachers/ivanov-min.jpg" alt=""><h3>Дмитрий Иванов</h3>Робофизика, аудио и видео</div>
-      <div><img loading="lazy" src="teachers/smirnov-min.jpg" alt=""><h3>Павел Смирнов</h3>Графика и анимация</div>
+      <div><img loading="lazy" src="teachers/ginzburg-min.jpg" decoding="async" alt="Преподаватель Елена Гинзбург"><h3>Елена Гинзбург</h3>Олимпиадная робототехника</div>
+      <div><img loading="lazy" src="teachers/lubutova-min.jpg" decoding="async" alt="Преподаватель Елена Любутова"><h3>Елена Любутова</h3>Основы программирования</div>
+      <div><img loading="lazy" src="teachers/ivanov-min.jpg" decoding="async" alt="Преподаватель Дмитрий Иванов"><h3>Дмитрий Иванов</h3>Робофизика, аудио и видео</div>
+      <div><img loading="lazy" src="teachers/smirnov-min.jpg" decoding="async" alt="Преподаватель Павел Смирнов"><h3>Павел Смирнов</h3>Графика и анимация</div>
     </div>
   </section>
   <section id="faq">

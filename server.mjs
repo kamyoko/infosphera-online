@@ -1,7 +1,7 @@
 import {setupAdmin} from './admin.mjs';
 import {createServer} from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
-import {readFile} from 'node:fs/promises';
+import {publicFiles} from './public.mjs';
 import {mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {homedir} from 'node:os';
@@ -17,6 +17,9 @@ const admin=setupAdmin(db,dir);
 const insert = db.prepare('INSERT INTO requests(course,parent,phone,age,consent) VALUES (?,?,?,?,1)');
 const types = {html:'text/html',css:'text/css',js:'text/javascript',jpg:'image/jpeg',png:'image/png'};
 const port = Number(process.env.PORT || 5174);
+const site=process.env.SITE_URL || 'http://127.0.0.1:'+port;
+const serve=publicFiles(site);
+const allowedOrigins=process.env.SITE_URL?[new URL(site).origin]:[site,'http://localhost:'+port];
 createServer(async (req,res)=>{
   const reply = (code,data={})=>res.writeHead(code,{'Content-Type':'application/json'}).end(JSON.stringify(data));
   res.setHeader('X-Frame-Options','DENY');
@@ -24,7 +27,7 @@ createServer(async (req,res)=>{
   try {
     const path = req.url.split('?')[0];
     if (path === '/api/requests' && req.method === 'POST') {
-      if (req.headers.origin && !['http://127.0.0.1:'+port,'http://localhost:'+port].includes(req.headers.origin)) return reply(403);
+      if (req.headers.origin && !allowedOrigins.includes(req.headers.origin)) return reply(403);
       if (req.headers['content-type'] !== 'application/json') return reply(415);
       let body='';
       req.setEncoding('utf8');
@@ -41,10 +44,6 @@ createServer(async (req,res)=>{
       return reply(201,{id:result.lastInsertRowid});
     }
     if(path.startsWith('/api/admin')) return await admin(req,path,reply);
-    const file=path==='/admin'?'admin.html':path==='/'?'index.html':path.slice(1);
-    if(req.method!=='GET'||! /^(admin\.html|index\.html|(?:images|teachers|css|js)\/[\w.-]+\.(jpg|png|css|js))$/.test(file)) return reply(404);
-    const data=await readFile(new URL(file,import.meta.url));
-    res.writeHead(200,{'Content-Type':types[file.split('.').pop()]}).end(data);
+    return await serve(req,res,path,reply);
   } catch(e) {reply(e instanceof SyntaxError ? 400 : e.code==='ENOENT'?404:500)}
 }).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port));
-

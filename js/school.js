@@ -5,7 +5,7 @@ photos.querySelectorAll('button').forEach((button, index) => {
   button.onclick = () => {
     current = (current + (index ? 1 : -1) + captions.length) % captions.length;
     const image = photos.querySelector('img');
-    image.src = 'images/main_banner' + (current ? current + 1 : '') + '.jpg';
+    image.src = 'images/main_banner' + (current ? current + 1 : '') + '.webp';
     image.alt = captions[current];
     photos.querySelector('output').value = (current + 1) + ' / ' + captions.length;
   };
