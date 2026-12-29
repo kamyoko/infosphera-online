@@ -10,8 +10,8 @@ export function publicFiles(origin){
   const root=base.href;
   return async function serve(req,res,path,reply){
     if(!['GET','HEAD'].includes(req.method)) return reply(404);
-    const file=path==='/admin'?'admin.html':path==='/'?'index.html':path.slice(1);
-    if(!/^(admin\.html|index\.html|robots\.txt|sitemap\.xml|favicon\.svg|images\/main_banner[23]?\.webp|teachers\/[a-z]+-min\.jpg|css\/(school|admin)\.css|js\/(school|studio|admin|dismiss)\.js)$/.test(file)) return reply(404);
+    const file=path==='/guide'?'guide.html':path==='/admin'?'admin.html':path==='/'?'index.html':path.slice(1);
+    if(!/^(guide\.html|admin\.html|index\.html|robots\.txt|sitemap\.xml|favicon\.svg|images\/main_banner[23]?\.webp|teachers\/[a-z]+-min\.jpg|css\/(school|admin)\.css|js\/(school|studio|admin|dismiss)\.js)$/.test(file)) return reply(404);
     const ext=file.split('.').pop();
     const image=types[ext].startsWith('image/');
     let data;
@@ -26,7 +26,7 @@ export function publicFiles(origin){
     const tag='"'+hash+(gzip?'-gzip':'')+'"';
     res.setHeader('Vary','Accept-Encoding');
     res.setHeader('ETag',tag);
-    if(file==='admin.html') res.setHeader('X-Robots-Tag','noindex, nofollow');
+    if(file==='admin.html'||file==='guide.html') res.setHeader('X-Robots-Tag','noindex, nofollow');
     else res.setHeader('Cache-Control',image?'public, max-age=86400':'no-cache');
     if(req.headers['if-none-match']===tag) return res.writeHead(304).end();
     if(gzip){

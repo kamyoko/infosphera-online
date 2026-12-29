@@ -13,7 +13,7 @@ try {
     assert.equal(r.status,status,path);
     if(r.ok && path.startsWith('api/')) return r.json();
   }
-  for(const path of ['','admin','js/dismiss.js','js/studio.js','js/admin.js','css/admin.css','js/school.js','css/school.css']) await check(path,200);
+  for(const path of ['','guide','admin','js/dismiss.js','js/studio.js','js/admin.js','css/admin.css','js/school.js','css/school.css']) await check(path,200);
   for(const path of ['admin-key.txt','requests.sqlite','server.mjs']) await check(path,404);
   const get=(file,headers={})=>fetch('http://127.0.0.1:15174/'+file,{headers});
   const page=await get('',{'accept-encoding':'gzip'});
