@@ -15,7 +15,7 @@ db.exec(`CREATE TABLE IF NOT EXISTS requests (
   age INTEGER NOT NULL, consent INTEGER NOT NULL)`);
 const admin=setupAdmin(db,dir);
 const insert = db.prepare('INSERT INTO requests(course,parent,phone,age,consent) VALUES (?,?,?,?,1)');
-const types = {html:'text/html',css:'text/css',js:'text/javascript',jpg:'image/jpeg',png:'image/png'};
+const host = process.env.TEST_DB ? '127.0.0.1' : process.env.IP || process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 5174);
 const site=process.env.SITE_URL || 'http://127.0.0.1:'+port;
 const serve=publicFiles(site);
@@ -46,4 +46,4 @@ createServer(async (req,res)=>{
     if(path.startsWith('/api/admin')) return await admin(req,path,reply);
     return await serve(req,res,path,reply);
   } catch(e) {reply(e instanceof SyntaxError ? 400 : e.code==='ENOENT'?404:500)}
-}).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port));
+}).listen(port,host,()=>console.log(site));
