@@ -1,6 +1,14 @@
 {
   "name": "infosphera-online",
   "private": true,
-  "engines": { "node": ">=24.11.0" },
-  "scripts": { "start": "node server.mjs", "test": "node test.mjs" }
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
 }
