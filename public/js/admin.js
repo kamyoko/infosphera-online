@@ -21,7 +21,7 @@ $('#exit').onclick=logout;
 window.addEventListener('pagehide',logout);
 async function api(path='',data){
   const res=await fetch('/api/admin'+path,{
-    method:data?'PATCH':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    method:data?'PATCH':'GET',headers:{Authorization:'Bearer '+token,...(token==='DEMO-2026'?{'X-Demo-Id':demoId()}:{}),'Content-Type':'application/json'},
     body:JSON.stringify(data),signal:AbortSignal.timeout(10000)
   });
   if(res.status===401) throw Error('Проверьте ключ администратора.');
@@ -101,4 +101,8 @@ $('#refresh').onclick=()=>{
   if(rows.some(r=>r.el.querySelector('textarea').value.trim()!==r.note||r.el.querySelector('select').value!==r.status)
     && !confirm('Обновить список и сбросить несохранённые изменения?')) return;
   load();
+};
+document.querySelector('#demoLogin').onclick=()=>{
+  document.querySelector('#login input').value='DEMO-2026';
+  document.querySelector('#login').requestSubmit();
 };

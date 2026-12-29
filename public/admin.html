@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script defer src="js/demo.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -15,9 +16,9 @@
 <main>
 <form id="login">
 <h2>Вход в админку</h2>
-<p>Введите ключ, который вам передал автор проекта.</p>
+<p>Учебный ключ <strong>DEMO-2026</strong>. Вы увидите заявки из этого браузера.</p>
 <label>Ключ администратора<input type="password" autocomplete="current-password" required></label>
-<button class="button">Открыть заявки →</button>
+<button type="button" class="button dark" id="demoLogin">Войти с DEMO-2026</button> <button class="button">Открыть заявки →</button>
 </form>
 <output role="status"></output>
 <div id="panel" hidden>

@@ -14,7 +14,7 @@ db.exec(`CREATE TABLE IF NOT EXISTS requests (
   course TEXT NOT NULL, parent TEXT NOT NULL, phone TEXT NOT NULL,
   age INTEGER NOT NULL, consent INTEGER NOT NULL)`);
 const admin=setupAdmin(db,dir);
-const insert = db.prepare('INSERT INTO requests(course,parent,phone,age,consent) VALUES (?,?,?,?,1)');
+const insert = db.prepare('INSERT INTO requests(course,parent,phone,age,consent,demo) VALUES (?,?,?,?,1,?)');
 const host = process.env.TEST_DB ? '127.0.0.1' : process.env.IP || process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 5174);
 const site=process.env.SITE_URL || 'http://127.0.0.1:'+port;
@@ -40,7 +40,7 @@ createServer(async (req,res)=>{
           !/^[\p{L}][\p{L} ’'-]{1,79}$/u.test(parent.trim()) ||
           typeof phone!=='string' || !/^\+7\d{10}$/.test(phone) ||
           !Number.isInteger(age) || age<6 || age>15 || consent!==true) return reply(422);
-      const result=insert.run(course,parent.trim(),phone,age);
+      const result=insert.run(course,parent.trim(),phone,age,/^[a-f0-9]{32}$/.test(req.headers['x-demo-id'])?req.headers['x-demo-id']:null);
       return reply(201,{id:result.lastInsertRowid});
     }
     if(path.startsWith('/api/admin')) return await admin(req,path,reply);

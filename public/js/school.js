@@ -80,7 +80,7 @@ form.onsubmit = async event=>{
   controls.forEach(el=>el.disabled=true);
   statusLine.textContent='Сохраняем…';
   try {
-    const response=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(10000)});
+    const response=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json','X-Demo-Id':demoId()},body:JSON.stringify(data),signal:AbortSignal.timeout(10000)});
     if(response.status!==201) throw Error();
     const {id}=await response.json();
     if(!Number.isInteger(id)) throw Error();

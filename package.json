@@ -5,8 +5,8 @@
     "node": ">=24.11.0"
   },
   "scripts": {
-    "start": "node server.mjs",
-    "test": "node test.mjs"
+    "start": "node server/server.mjs",
+    "test": "node tests/test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

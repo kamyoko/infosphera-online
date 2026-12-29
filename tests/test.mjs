@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 const key=randomUUID();
-const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'15174',SITE_URL:'https://school.example',TEST_DB:'1',TEST_KEY:key},stdio:['ignore','pipe','inherit']});
+const server=spawn(process.execPath,['server/server.mjs'],{env:{...process.env,PORT:'15174',SITE_URL:'https://school.example',TEST_DB:'1',TEST_KEY:key},stdio:['ignore','pipe','inherit']});
 try {
   await once(server.stdout,'data');
   async function check(path,status,data,auth=true){
@@ -13,8 +13,8 @@ try {
     assert.equal(r.status,status,path);
     if(r.ok && path.startsWith('api/')) return r.json();
   }
-  for(const path of ['','guide','admin','js/dismiss.js','js/studio.js','js/admin.js','css/admin.css','js/school.js','css/school.css']) await check(path,200);
-  for(const path of ['admin-key.txt','requests.sqlite','server.mjs']) await check(path,404);
+  for(const path of ['','guide','admin','js/demo.js','js/dismiss.js','js/studio.js','js/admin.js','css/admin.css','js/school.js','css/school.css']) await check(path,200);
+  for(const path of ['admin-key.txt','requests.sqlite','server/server.mjs']) await check(path,404);
   const get=(file,headers={})=>fetch('http://127.0.0.1:15174/'+file,{headers});
   const page=await get('',{'accept-encoding':'gzip'});
   assert.equal(page.headers.get('content-encoding'),'gzip');
@@ -49,5 +49,20 @@ try {
   const saved=(await check(a,200)).find(r=>r.id===1);
   assert.equal(saved.note,edit.note);
   assert.equal(saved.status,edit.status);
+  const first=randomUUID().replaceAll('-',''),second=randomUUID().replaceAll('-','');
+  async function demoCall(id,path,status,data){
+    const headers={'Content-Type':'application/json','Authorization':'Bearer DEMO-2026','X-Demo-Id':id};
+    const res=await fetch('http://127.0.0.1:15174/'+path,{method:data?path===p?'POST':'PATCH':'GET',headers,body:JSON.stringify(data)});
+    assert.equal(res.status,status);
+    return res.json();
+  }
+  await demoCall('',a,401);
+  const own=await demoCall(first,p,201,form);
+  assert.deepEqual((await demoCall(first,a,200)).map(r=>r.id),[own.id]);
+  assert.deepEqual(await demoCall(second,a,200),[]);
+  await demoCall(second,a+'/'+own.id,409,edit);
+  await demoCall(first,a+'/'+own.id,200,edit);
+  assert.equal((await demoCall(first,a,200))[0].note,edit.note);
+  assert.equal((await check(a,200)).length,4);
   console.log('OK');
 } finally {server.kill()}

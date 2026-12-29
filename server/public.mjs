@@ -11,14 +11,14 @@ export function publicFiles(origin){
   return async function serve(req,res,path,reply){
     if(!['GET','HEAD'].includes(req.method)) return reply(404);
     const file=path==='/guide'?'guide.html':path==='/admin'?'admin.html':path==='/'?'index.html':path.slice(1);
-    if(!/^(guide\.html|admin\.html|index\.html|robots\.txt|sitemap\.xml|favicon\.svg|images\/main_banner[23]?\.webp|teachers\/[a-z]+-min\.jpg|css\/(school|admin)\.css|js\/(school|studio|admin|dismiss)\.js)$/.test(file)) return reply(404);
+    if(!/^(guide\.html|admin\.html|index\.html|robots\.txt|sitemap\.xml|favicon\.svg|images\/main_banner[23]?\.webp|teachers\/[a-z]+-min\.jpg|css\/(school|admin)\.css|js\/(school|studio|admin|demo|dismiss)\.js)$/.test(file)) return reply(404);
     const ext=file.split('.').pop();
     const image=types[ext].startsWith('image/');
     let data;
     if(file==='robots.txt') data=Buffer.from('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+root+'sitemap.xml\n');
     else if(file==='sitemap.xml') data=Buffer.from('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+root+'</loc></url></urlset>');
     else {
-      data=await readFile(new URL(file,import.meta.url));
+      data=await readFile(new URL('../public/'+file,import.meta.url));
       if(file==='index.html') data=Buffer.from(data.toString().replaceAll('{{ROOT}}',root));
     }
     const gzip=!image && data.length>800 && /\bgzip\b(?!\s*;\s*q=0(?:\.0*)?(?:,|$))/.test(req.headers['accept-encoding']||'');

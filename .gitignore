@@ -15,3 +15,4 @@ Thumbs.db
 .wrangler/
 .dev.vars*
 dist/
+cloud-admin-key.txt

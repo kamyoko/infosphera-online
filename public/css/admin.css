@@ -25,3 +25,4 @@ summary strong{justify-self:start;border-radius:20px;padding:5px 12px;background
 .edit button{justify-self:start}
 .edit p,.edit label{margin:0}
 @media(max-width:760px){.filters,.edit{grid-template-columns:1fr}summary{grid-template-columns:1fr 1fr;gap:8px}summary::after{display:none}}
+#demoLogin{margin:0 6px 12px 0}
