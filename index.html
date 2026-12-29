@@ -6,12 +6,12 @@
   <title>Инфосфера Онлайн — компьютерная школа для детей в Йошкар-Оле</title>
   <meta name="description" content="Онлайн-курсы для детей 6–15 лет в школе «Инфосфера». Выберите направление, познакомьтесь с преподавателями и узнайте, как записаться.">
   <link rel="stylesheet" href="css/school.css">
-  <script defer src="js/school.js"></script>
+  <script defer src="js/school.js"></script><script defer src="js/studio.js"></script>
 </head>
 <body id="top">
 <header>
   <a class="brand" href="#top"><span>✳</span> Инфосфера</a>
-  <nav><a href="#courses">Курсы</a><a href="#team">Преподаватели</a><a href="#faq">Вопросы</a></nav>
+  <nav><a href="#about">О школе</a><a href="#courses">Курсы</a><a href="#works">Работы</a><a href="#team">Преподаватели</a><a href="#faq">Вопросы</a></nav>
   <a class="button dark" href="#signup">Записаться ↗</a>
 </header>
 <main>
@@ -51,6 +51,51 @@
       </article>
     </div>
   </section>
+  <section id="about">
+    <img loading="lazy" src="images/main_banner2.jpg" width="640" height="426" alt="Ребята работают за ноутбуками в классе Инфосферы">
+    <div><h2>О школе</h2>
+      <p>«Инфосфера» — компьютерная школа в Йошкар-Оле. На онлайн-занятиях дети от 6 до 15 лет учатся писать программы, управлять роботами и рисовать на компьютере.</p>
+      <p>У одной и той же задачи бывают разные решения. Например, чтобы робот остановился перед стеной, можно задать время движения или научить его измерять расстояние. А что сработает, если стену передвинуть?</p>
+      <a href="#team">Познакомиться с преподавателями ↓</a>
+    </div>
+  </section>
+  <section id="works">
+    <h2>Работы учеников</h2>
+    <figure><img loading="lazy" src="images/main_banner.jpg" width="640" height="426" alt="Колёсная модель с мотором у ноутбука">
+      <figcaption><h3>Робот на колёсах</h3>На фото с занятия ребята работают с моделью и ноутбуком. Мотор приводит колёса в движение, а программа задаёт скорость и направление.</figcaption>
+    </figure>
+    <div class="studio">
+      <h3>Попробуйте сами</h3>
+      <p>Демо заданий по трём направлениям. Эти примеры созданы для сайта.</p>
+      <div class="switch">
+        <button aria-pressed="true" data-demo="code">Программирование</button>
+        <button aria-pressed="false" data-demo="robot">Робототехника</button>
+        <button aria-pressed="false" data-demo="art">Анимация</button>
+      </div>
+      <div id="code" class="demo">
+        <div class="screen" aria-hidden="true"><span id="digits">?</span></div>
+        <div><h3>Угадай число</h3><p>Компьютер загадал число от 1 до 20. После каждой попытки он подскажет, куда двигаться.</p>
+        <form id="guess"><input aria-label="Число от 1 до 20" type="number" min="1" max="20" required placeholder="1–20"><button>Проверить</button></form>
+        <output role="status"></output></div>
+      </div>
+      <div id="robot" class="demo" hidden>
+        <div class="screen" aria-hidden="true"><div class="track"><div class="lane"><div class="bot"><i></i></div></div></div></div>
+        <div><h3>На пути стена</h3><p>Выберите, за сколько сантиметров до стены датчик должен остановить робота.</p>
+        <label>Расстояние <output>30 см</output><input type="range" min="5" max="80" step="5" value="30"></label>
+        <button>Запустить</button><small role="status"></small></div>
+      </div>
+      <div id="art" class="demo" hidden>
+        <div class="screen" aria-hidden="true"><svg viewBox="0 0 16 16" width="132">
+          <path fill="#14152b" d="M2 2h2v1h1v1h6V3h1V2h2v11h-2v1H4v-1H2z"/>
+          <path fill="#fff" d="M4 7h3v3H4zm5 0h3v3H9z"/><path d="M5 8h2v2H5zm5 0h2v2h-2z"/>
+          <path fill="#ffc7a6" d="M7 10h2v1H7z"/></svg></div>
+        <div><h3>Прыжок пиксельного кота</h3><p>Меняйте частоту кадров и смотрите, как от неё зависит плавность прыжка.</p>
+        <label>Кадров в секунду <output>8</output><input type="range" min="2" max="24" value="8"></label>
+        <button>Прыжок</button></div>
+      </div>
+      <button id="demoCourse">Посмотреть программу ↗</button>
+    </div>
+  </section>
   <section id="team">
     <h2>Кто ведёт занятия</h2>
     <div class="team">
@@ -71,6 +116,11 @@
       <h2>Запись на курс</h2>
       <p>Выберите направление и оставьте номер взрослого для связи. Возраст ребёнка поможет подобрать группу.</p>
       <small>Учебная версия. Используйте тестовые данные. Заявки сохраняются на этом компьютере и не передаются школе.</small>
+    </div>
+    <div id="receipt" tabindex="-1" hidden>
+      <span aria-hidden="true">✓</span>
+      <div role="status"><h3>Заявка на запись принята</h3><p></p><small>Заявка сохранена на этом компьютере. Зачисление в группу ещё не подтверждено.</small></div>
+      <button type="button" aria-label="Закрыть подтверждение">×</button>
     </div>
     <form id="request" method="post" action="/api/requests">
       <label>Курс<select name="course" required>
@@ -98,12 +148,10 @@
   <form method="dialog"><button aria-label="Закрыть">×</button></form>
   <h2 id="course"></h2>
   <p id="mentor"></p>
-  <h3>Пример программы</h3>
+  <p id="audience"></p><h3>Пример программы</h3>
   <ol></ol>
-  <p id="project"></p>
+  <p id="project"></p><p id="gear"></p>
   <a class="button" href="#signup">Записаться на курс ↓</a>
 </dialog>
 </body>
 </html>
-
-
