@@ -13,7 +13,7 @@ try {
     assert.equal(r.status,status,path);
     if(r.ok && path.startsWith('api/')) return r.json();
   }
-  for(const path of ['','admin','js/admin.js','css/admin.css','js/school.js','css/school.css']) await check(path,200);
+  for(const path of ['','admin','js/dismiss.js','js/studio.js','js/admin.js','css/admin.css','js/school.js','css/school.css']) await check(path,200);
   for(const path of ['admin-key.txt','requests.sqlite','server.mjs']) await check(path,404);
   const a='api/admin',p='api/requests';
   const form={parent:'Тест',age:9,course:'code',phone:'+70000000000',consent:true};
