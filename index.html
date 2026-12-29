@@ -1,431 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/slider.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-    <title>Инфосфера онлайн</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Инфосфера Онлайн — компьютерная школа для детей в Йошкар-Оле</title>
+  <meta name="description" content="Онлайн-курсы для детей 6–15 лет в школе «Инфосфера». Выберите направление, познакомьтесь с преподавателями и узнайте, как записаться.">
+  <link rel="stylesheet" href="css/school.css">
+  <script defer src="js/school.js"></script>
 </head>
-
-<body>
-    <div class="main_container">
-
-        <div class="header">
-            <div class="logo">
-                <img src="images/logo.png">
-            </div>
-            <div class="topmenu" id="js_topmenu">
-                <ul class="menu">
-                    <li class="menu_item">
-                        <a href="#lessons" class="menu_link js_menu_link" id="lessonsLink">Курсы</a>
-                    </li>
-                    <li class="menu_item">
-                        <a href="#teachers" class="menu_link js_menu_link" id="teacherslink">Преподаватели</a>
-                    </li>
-                    <li class="menu_item">
-                        <a href="#tools" class="menu_link js_menu_link" id="toolslink">Инструменты</a>
-                    </li>
-                    <li class="menu_item">
-                        <a href="#childrens" class="menu_link js_menu_link" id="childrenslink">Дети</a>
-                    </li>
-                    <li class="menu_item">
-                        <a href="#reviews" class="menu_link js_menu_link" id="reviewslink">Отзывы</a>
-                    </li>
-                    <li class="menu_item">
-                        <a href="#wantonline" class="menu_link js_menu_link" id="wantonlinelink">Хочу Онлайн</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="top_phone">
-                <p class="phone">(8362) 347-387</p>
-                <p class="phone">(8362) 347-047</p>
-            </div>
-            <div class="icon" id="js_icon">
-                <div class="hamburger" id="js_hamburger"></div>
-            </div>
-        </div>
-
-        <div class="promo">
-            <div class="promo_info">
-                <h1 class="promo_title">
-                    Онлайн-курсы от компьютерной школы Инфосфера
-                </h1>
-                <p class="promo_text">
-                    Дополнительное образование для детей 6 — 15 лет в области программирования, робототехники и информационных технологий.
-                    Теперь все занятия, проходившие очно, доступны онлайн!
-                </p>
-                <form id="subscribeForm" name="test" method="post" action="send.php">
-                    <input class="promo_input" placeholder="Имя" id="nameField">
-                    <input class="promo_input" placeholder="Телефон" id="phoneField">
-                    <button class="promo_button_start">
-                        Отправить заявку
-                    </button>
-                    <span id="errorMessage" class="error_message hidden">Пожалуйста, введите ваше имя и телефон</span>
-                </form>
-            </div>
-            <!--
-            <div class="promo_image">
-                <img src="images/mainbanner.png" alt="clipart" class="adaptive_image">
-            </div>-->
-            <div class="slider">
-                <div class="item">
-                    <img src="images/mainbanner.png" alt="Первый слайд">
-                    <!--<div class="slideText">Заголовок слайда 1</div>-->
-                </div>
-
-                <div class="item">
-                    <img src="images/mainbanner2.png" alt="Второй слайд">
-                    <!--<<div class="slideText">Заголовок слайда 2</div>-->
-                </div>
-
-                <div class="item">
-                    <img src="images/mainbanner3.png" alt="Третий слайд">
-                    <!--<<div class="slideText">Заголовок слайда 3</div>-->
-                </div>
-
-                <a class="prev" onclick="minusSlide()">&#10094;</a>
-                <a class="next" onclick="plusSlide()">&#10095;</a>
-                <div class="slider-dots">
-                    <span class="slider-dots_item" onclick="currentSlide(1)"></span>
-                    <span class="slider-dots_item" onclick="currentSlide(2)"></span>
-                    <span class="slider-dots_item" onclick="currentSlide(3)"></span>
-                </div>
-            </div>
-
-
-        </div>
-
-        <div class="sections">
-            <div class="lessons" id="lessons">
-                <div class="lessons_title">
-                    <h1 class="title_text">
-                        Курсы, которые всегда онлайн
-                    </h1>
-                    <p class="sections_text">
-                        Уникальная, супер крутая, максимально педагогически суперская разработка по всем мировым и государственным стандартам!
-                    </p>
-                </div>
-            </div>
-
-            <div class="lessons_items">
-                <div class="lesson_item">
-                    <div class="countcourses">0</div>
-                    <h2 class="item_title">
-                        Всего курсов
-                    </h2>
-                    <p class="item_text">
-                        Уникальные курсы, для любого уникального ребенка
-                    </p>
-                </div>
-
-                <div class="lesson_item">
-                    <div class="countlessons">0</div>
-                    <h2 class="item_title">
-                        Уроков
-                    </h2>
-                    <p class="item_text">
-                        Не просто уроки, а живое общение с преподавателем
-                    </p>
-                </div>
-
-                <div class="lesson_item">
-                    <div class="countchildrens">0</div>
-                    <h2 class="item_title">
-                        Детей онлайн
-                    </h2>
-                    <p class="item_text">
-                        Наша семья растет:)
-                    </p>
-                </div>
-
-                <div class="lesson_item">
-                    <div class="countteachers">0</div>
-                    <h2 class="item_title">
-                        Преподавателей онлайн
-                    </h2>
-                    <p class="item_text">
-                        Всегда на связи, и готовы помочь
-                    </p>
-                </div>
-            </div>
-            <div class="lesson_button">
-                <button class="sections_button">
-                    Все курсы
-                </button>
-            </div>
-
-            <div class="teachers" id="teachers">
-                <div class="teachers_title">
-                    <h1 class="title_text">
-                        Преподаватели, которые всегда онлайн
-                    </h1>
-                    <p class="sections_text">
-                        Уникальные, супер крутые, максимально педагогически суперские преподаватели по всем мировым и государственным стандартам!
-                    </p>
-                </div>
-            </div>
-
-            <div class="teachers_items">
-                <div class="teacher_item">
-                    <a href="#"><img class="item_img_review" src="teachers/ginzburg-min.jpg"></a>
-                    <h2 class="item_title">
-                        Гинзбург Елена Евгеньевна
-                    </h2>
-                    <p class="item_text">
-                        Робототехника на ступенях Инфомиры, ИнфоПро, ИнфоСтарт, Олимпиадная робототехника
-                    </p>
-                </div>
-
-                <div class="teacher_item">
-                    <a href="#"><img class="item_img_review" src="teachers/lubutova-min.jpg"></a>
-                    <h2 class="item_title">
-                        Любутова Елена Геннадьевна
-                    </h2>
-                    <p class="item_text">
-                        Логомиры и Начала программирования SmallBasic на ступенях Инфомиры
-                    </p>
-                </div>
-
-                <div class="teacher_item">
-                    <a href="#"><img class="item_img_review" src="teachers/ivanov-min.jpg"></a>
-                    <h2 class="item_title">
-                        Иванов Дмитрий Михайлович
-                    </h2>
-                    <p class="item_text">
-                        Робототехника, робофизика, обработка аудио и видео информации
-                    </p>
-                </div>
-
-                <div class="teacher_item">
-                    <a href="#"><img class="item_img_review" src="teachers/smirnov-min.jpg"></a>
-                    <h2 class="item_title">
-                        Смирнов Павел Михайлович
-                    </h2>
-                    <p class="item_text">
-                        Компьютерная графика и анимация на ступенях ИнфоПро, ИнфоСтарт
-                    </p>
-                </div>
-            </div>
-            <div class="lesson_button">
-                <button class="sections_button">
-                    Все преподаватели
-                </button>
-            </div>
-
-            <div class="childrens" id="childrens">
-                <div class="childrens_title">
-                    <h1 class="title_text">
-                        Дети, которые всегда онлайн
-                    </h1>
-                    <p class="sections_text">
-                        Уникальные, супер крутые, максимально педагогически подготовленные дети по всем мировым и государственным стандартам!
-                    </p>
-                </div>
-            </div>
-
-            <div class="childrens_items">
-                <div class="children_item">
-                    <a href="https://teams.microsoft.com"><img class="item_img_childrens" src="childrens/1.jpg"></a>
-                    <h2 class="item_title">
-                        Робототехника
-                    </h2>
-                    <p class="item_text">
-                        Чат, онлайн-встречи, приложения, обмен и совместная работу над файлами.
-                    </p>
-                </div>
-
-                <div class="children_item">
-                    <a href="https://zoom.us"><img class="item_img_childrens" src="childrens/2.jpg"></a>
-                    <h2 class="item_title">
-                        Защита проектов
-                    </h2>
-                    <p class="item_text">
-                        Удобные и простые видеоконференции
-                    </p>
-                </div>
-
-                <div class="children_item">
-                    <a href="https://meet.google.com/"><img class="item_img_childrens" src="childrens/3.jpg"></a>
-                    <h2 class="item_title">
-                        Веселые занятия
-                    </h2>
-                    <p class="item_text">
-                        Онлайн видеочат от Google
-                    </p>
-                </div>
-
-                <div class="children_item">
-                    <a href="https://www.ispring.ru/ispring-learn"><img class="item_img_childrens" src="childrens/4.jpg"></a>
-                    <h2 class="item_title">
-                        Творчество
-                    </h2>
-                    <p class="item_text">
-                        Платформа для дистанционного обучения
-                    </p>
-                </div>
-            </div>
-            <div class="lesson_button">
-                <button class="sections_button">
-                    Все дети
-                </button>
-            </div>
-
-            <div class="reviews" id="reviews">
-                <div class="reviews_title">
-                    <h1 class="title_text">
-                        Отзывы
-                    </h1>
-                    <p class="sections_text">
-                        Уникальные, супер крутые, максимально достоверные суперски написанные отзывы по всем мировым и государственным стандартам!
-                    </p>
-                </div>
-            </div>
-
-            <div class="reviews_items">
-                <div class="review_item">
-                    <a href="#"><img class="item_img_review" src="reviews/glushkov-min.jpg"></a>
-                    <h2 class="item_title">
-                        Сергей
-                    </h2>
-                    <p class="item_text">
-                        Преподавательская деятельность для меня непрерывный процесс самообразования – обучая, обучаешься сам.
-                    </p>
-                </div>
-
-                <div class="review_item">
-                    <a href="#"><img class="item_img_review" src="reviews/grishina-min.jpg"></a>
-                    <h2 class="item_title">
-                        Юлия
-                    </h2>
-                    <p class="item_text">
-                        Моим большим желанием всегда было стать не просто учителем дающим уроки несколько раз в неделю, а педагогом, который может заинтересовать ученика.
-                    </p>
-                </div>
-
-                <div class="review_item">
-                    <a href="#"><img class="item_img_review" src="reviews/shelemetev-min.jpg"></a>
-                    <h2 class="item_title">
-                        Андрей
-                    </h2>
-                    <p class="item_text">
-                        Почему я работаю учителем? «Что может быть честнее и благороднее, как учить других тому, что сам наилучшим образом знаешь.
-                    </p>
-                </div>
-
-                <div class="review_item">
-                    <a href="#"><img class="item_img_review" src="reviews/tregubova-min.jpg"></a>
-                    <h2 class="item_title">
-                        Полина
-                    </h2>
-                    <p class="item_text">
-                        Мне очень радостно смотреть, как меняются дети, познают что-то новое. Ну а я, в свою очередь, расту и развиваюсь вместе с ними.
-                    </p>
-                </div>
-            </div>
-            <div class="lesson_button">
-                <button class="sections_button">
-                    Все отзывы
-                </button>
-            </div>
-
-
-            <div class="tools" id="tools">
-                <div class="tools_title">
-                    <h1 class="title_text">
-                        Инструменты электронного образования
-                    </h1>
-                    <p class="sections_text">
-                        Уникальные, супер крутые, максимально педагогически суперски разработанные интсрументы по всем мировым и государственным стандартам!
-                    </p>
-                </div>
-            </div>
-
-            <div class="tools_items">
-                <div class="tools_item">
-                    <a href="https://teams.microsoft.com"><img class="item_img" src="images/microsoft_teams.png"></a>
-                    <h2 class="item_title">
-                        Microsoft Teams
-                    </h2>
-                    <p class="item_text">
-                        Чат, онлайн-встречи, приложения, обмен и совместная работу над файлами.
-                    </p>
-                </div>
-
-                <div class="tools_item">
-                    <a href="https://zoom.us"><img class="item_img" src="images/zoom.png"></a>
-                    <h2 class="item_title">
-                        Zoom
-                    </h2>
-                    <p class="item_text">
-                        Удобные и простые видеоконференции
-                    </p>
-                </div>
-
-                <div class="tools_item">
-                    <a href="https://meet.google.com/"><img class="item_img" src="images/gmeet.png"></a>
-                    <h2 class="item_title">
-                        Google Meet
-                    </h2>
-                    <p class="item_text">
-                        Онлайн видеочат от Google
-                    </p>
-                </div>
-
-                <div class="tools_item">
-                    <a href="https://www.ispring.ru/ispring-learn"><img class="item_img" src="images/ispring_learn.png"></a>
-                    <h2 class="item_title">
-                        Ispring Learn
-                    </h2>
-                    <p class="item_text">
-                        Платформа для дистанционного обучения
-                    </p>
-                </div>
-            </div>
-            <div class="lesson_button">
-                <button class="sections_button">
-                    Все инструменты
-                </button>
-            </div>
-
-        </div>
+<body id="top">
+<header>
+  <a class="brand" href="#top"><span>✳</span> Инфосфера</a>
+  <nav><a href="#courses">Курсы</a><a href="#team">Преподаватели</a><a href="#faq">Вопросы</a></nav>
+  <a class="button dark" href="#contact">Связаться ↗</a>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="label">● &nbsp; Онлайн &nbsp; / &nbsp; 6–15 лет</div>
+      <h1>Компьютерная<br>школа <em>для детей</em></h1>
+      <p>Пишем первые программы, собираем роботов и оживляем рисунки вместе с преподавателями «Инфосферы» из Йошкар-Олы.</p>
+      <a class="button" href="#courses">Выбрать курс <b>↓</b></a>
     </div>
-
-    <!-- Modal window -->
-    <div class="overlay" id="overlay"></div>
-    <div class="popup_wrapper" id="popupWindow">
-        <div class="popup" onclick="event.stopImmediatePropagation()">
-            <div class="close_button" id="closeButton"></div>
-            <h2 class="popup_title">Хотите получать знания онлайн?</h2>
-            <p class="popup_subtitle">
-                Обещаем, что свяжемся с вами в самое ближайшее время и вы получите самую необходимую информацию об онлайн образовании!
-            </p>
-            <form action="php/handler.php" method="get" class="order_form" id="formPopup">
-                <span id="errorPopupMessage" class="error_message hidden">Пожалуйста, введите ваше имя и телефон</span>
-                <input type="text" name="name" placeholder="Введите ваше имя" class="enter-name" id="namePopupField">
-                <input type="text" name="email" placeholder="Введите ваш телефон" class="enter-email" id="phonePopupField">
-                <select name="period" class="period-select">
-                    <option value="day">Робототехника</option>
-                    <option value="week">Программирование</option>
-                    <option value="month">Web-разработка</option>
-                </select>
-                <div class="check_actions">
-                    <input type="checkbox" name="actions_and_sales" class="actions_and_sales" id="actions_and_sales">
-                    <label for="actions_and_sales" class="check_text">Интересует несколько курсов</label>
-                </div>
-                <button type="submit" class="subscribe_button">Оставить заявку</button>
-            </form>
-        </div>
+    <div class="photo">
+      <img src="images/main_banner.jpg" alt="Двое учеников с роботом и ноутбуком" width="640" height="426">
+      <svg viewBox="0 0 13 10" aria-hidden="true"><path fill="#cbfb58" d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v3h-2V6h-1v2H3V6H2v2H0V5h1V4h1zM3 8v1H1v1h3V8zm7 0v1h2v1H9V8z"/><path d="M3 4h2v1H3zm5 0h2v1H8z"/></svg>
+      <div class="controls"><button aria-label="Предыдущее фото">←</button><output>1 / 3</output><button aria-label="Следующее фото">→</button></div>
     </div>
-    <!-- End of modal window -->
-
-    <script src="js/jquery-3.3.1.min.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/jquery.scrollTo.min.js"></script>
-    <script src="js/jquery.maskedinput.min.js"></script>
-    <script src="js/slider.js"></script>
+  </section>
+  <section id="courses">
+    <h2>Чему хочется научиться?</h2>
+    <div class="grid">
+      <article>
+        <span aria-hidden="true">&lt;/&gt;</span>
+        <h3>Программирование</h3>
+        <p>Писать код на Small Basic и разбираться, почему программа работает именно так.</p>
+        <button data-teacher="Елена Любутова">Подробнее ↗</button>
+      </article>
+      <article>
+        <span aria-hidden="true">⚙</span>
+        <h3>Робототехника</h3>
+        <p>Собирать модели и задавать команды, по которым робот будет двигаться.</p>
+        <button data-teacher="Елена Гинзбург и Дмитрий Иванов">Подробнее ↗</button>
+      </article>
+      <article>
+        <span aria-hidden="true">✿</span>
+        <h3>Графика и анимация</h3>
+        <p>Создавать иллюстрации и превращать отдельные кадры в движение.</p>
+        <button data-teacher="Павел Смирнов">Подробнее ↗</button>
+      </article>
+    </div>
+  </section>
+  <section id="team">
+    <h2>Кто ведёт занятия</h2>
+    <div class="team">
+      <div><img loading="lazy" src="teachers/ginzburg-min.jpg" alt=""><h3>Елена Гинзбург</h3>Олимпиадная робототехника</div>
+      <div><img loading="lazy" src="teachers/lubutova-min.jpg" alt=""><h3>Елена Любутова</h3>Основы программирования</div>
+      <div><img loading="lazy" src="teachers/ivanov-min.jpg" alt=""><h3>Дмитрий Иванов</h3>Робофизика, аудио и видео</div>
+      <div><img loading="lazy" src="teachers/smirnov-min.jpg" alt=""><h3>Павел Смирнов</h3>Графика и анимация</div>
+    </div>
+  </section>
+  <section id="faq">
+    <h2>Вопросы родителей</h2>
+    <details><summary>Как выбрать направление?</summary><p>Если ребёнку нравится конструировать, начните с робототехники. Любит рисовать — посмотрите графику. Хочет разобраться, как компьютер выполняет команды, — попробуйте программирование.</p></details>
+    <details><summary>Что понадобится для занятий онлайн?</summary><p>Компьютер с интернетом, микрофон и наушники или колонки. Перед записью на робототехнику уточните у школы, какой набор понадобится дома.</p></details>
+    <details><summary>Как узнать расписание и стоимость?</summary><p>Позвоните в школу, назовите возраст ребёнка и интересующий курс. Уточните, когда набирают ближайшую группу и сколько стоят занятия.</p></details>
+  </section>
+</main>
+<footer id="contact"><h2>Запись на занятия</h2>
+  <a href="tel:+78362347387">+7 (8362) 347-387</a>
+  <a href="tel:+78362347047">+7 (8362) 347-047</a>
+  <a href="#top">Наверх ↑</a>
+</footer>
+<dialog aria-labelledby="course">
+  <form method="dialog"><button aria-label="Закрыть">×</button></form>
+  <h2 id="course"></h2><p></p>
+  <p>Позвоните в школу, чтобы подобрать группу по возрасту и опыту ребёнка.</p>
+  <a class="button" href="tel:+78362347387">+7 (8362) 347-387 ↗</a>
+</dialog>
 </body>
-
 </html>
